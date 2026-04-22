@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Component Dashboard</title>
+    <style>
+        /* CSS STYLING */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            overflow: hidden; /* Prevents scroll on full screen */
+        }
+
+        /* LEFT SIDEBAR */
+        .sidebar {
+            width: 350px;
+            background-color: #1a3c40; /* Dark Teal matching the image */
+            color: white;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .header span {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .robot-img {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 30px;
+        }
+
+        /* Use a simple SVG or image for the robot */
+        .robot-img img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.2));
+        }
+
+        /* FORM STYLES */
+        .form-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        button {
+            background-color: #00bfff; /* Bright Cyan/Blue */
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #009acd;
+        }
+
+        /* MAIN CONTENT AREA */
+        .main-content {
+            flex: 1;
+            background-color: #ffc800; /* Bright Green matching the image */
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .main-content h1 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* DASHBOARD GRID FOR ADDED ITEMS */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* CARD STYLE FOR ITEMS */
+        .component-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .component-card h3 {
+            color: #1a3c40;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #4ade80;
+            padding-bottom: 5px;
+        }
+
+        .component-card p {
+            color: #555;
+            margin: 5px 0;
+            font-size: 0.95rem;
+        }
+
+        /* Animation for adding items */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body { flex-direction: column; height: auto; }
+            .sidebar { width: 100%; padding: 20px; }
+            .main-content { height: 100vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="header">
+            <span>🤖</span> Robot Panel
+        </div>
+        
+        <div class="robot-img">
+            <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="Cute Robot">
+        </div>
+
+        <div class="form-container">
+            <input type="text" id="compName" placeholder="Component Name">
+            <input type="text" id="compType" placeholder="Type (Sensor / Motor)">
+            <input type="text" id="compValue" placeholder="Value / Rating">
+            <button onclick="addComponent()">Add Component</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <h1>Robot Component Dashboard</h1>
+        
+        <div id="dashboard" class="dashboard-grid">
+            </div>
+    </main>
+
+    <script>
+        // JAVASCRIPT LOGIC
+        function addComponent() {
+            // 1. Get values from input fields
+            const nameInput = document.getElementById('compName');
+            const typeInput = document.getElementById('compType');
+            const valueInput = document.getElementById('compValue');
+            const dashboard = document.getElementById('dashboard');
+
+            const name = nameInput.value.trim();
+            const type = typeInput.value.trim();
+            const value = valueInput.value.trim();
+
+            // 2. Simple Validation
+            if (name === "" || type === "") {
+                alert("Please fill in the Component Name and Type!");
+                return;
+            }
+
+            // 3. Create the HTML for the new card
+            const card = document.createElement('div');
+            card.className = 'component-card';
+            
+            card.innerHTML = `
+                <h3>${name}</h3>
+                <p><strong>Type:</strong> ${type}</p>
+                <p><strong>Value:</strong> ${value}</p>
+            `;
+
+            // 4. Add the card to the dashboard
+            dashboard.appendChild(card);
+
+            // 5. Clear the inputs
+            nameInput.value = '';
+            typeInput.value = '';
+            valueInput.value = '';
+        }
+    </script>
+</body>
+</html>
